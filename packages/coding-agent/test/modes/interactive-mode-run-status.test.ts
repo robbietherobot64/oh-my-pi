@@ -59,6 +59,11 @@ describe("OSC 7501 negotiation under Zellij", () => {
 	it.each([
 		{ host: "Zellij", env: { ZELLIJ: "0" }, keepMarks: false },
 		{ host: "tmux inside Zellij", env: { ZELLIJ: "0", TMUX: "/tmp/tmux.sock,42,0" }, keepMarks: true },
+		{
+			host: "cmux (answers OSC 7501, drops transient on prompt mark)",
+			env: { CMUX_WORKSPACE_ID: "w1", CMUX_SURFACE_ID: "s1" },
+			keepMarks: false,
+		},
 	])("keeps prompt navigation during a run in $host only without OSC 7501 support", async ({ env, keepMarks }) => {
 		const harness = await createModeHarness({ terminal: { env } });
 		const { mode, term } = harness;

@@ -2347,8 +2347,12 @@ export class InteractiveMode implements InteractiveModeContext {
 		const driver = this.shell.host?.driver;
 		if (!driver) return;
 		const { multiplexer } = driver.identity;
-		// Zellij answers in the pane itself. Other grid-owning multiplexers may leak forwarded replies.
-		if (multiplexer !== null && multiplexer !== "orca" && multiplexer !== "zellij") return;
+		// Multiplexers that answer OSC 7501 in the pane itself cannot leak the reply to a
+		// neighbour pane, and the ones that also drop working/blocked records on a shell
+		// prompt mark (Zellij, cmux) need the answer: without it omp keeps its OSC 133
+		// marks, whose redraws clear the record mid-run. tmux, screen and wmux answer
+		// nothing and would forward the query to the outer terminal, so they stay skipped.
+		if (multiplexer !== null && multiplexer !== "orca" && multiplexer !== "zellij" && multiplexer !== "cmux") return;
 		const stop = this.interceptInput(event => {
 			if (event.type !== "osc" || !event.raw.startsWith("\x1b]7501;")) return false;
 			stop();

@@ -9,7 +9,7 @@
 ### Fixed
 
 - Pressing Escape right after approving a plan or continuing with `.` stops only that turn, instead of sometimes rewinding the session to before your last typed prompt and dropping the work since.
-- Zellij's tab indicator stays working through pane redraws until the turn ends ([#22924](https://github.com/can1357/oh-my-pi/issues/22924)).
+- A run's status stays working through pane redraws until the turn ends in Zellij, and cmux no longer loses it for the same reason: both answer OSC 7501 in the pane and drop `working`/`blocked` records on a prompt mark, so omp now asks them and drops its OSC 133 marks mid-run ([#22924](https://github.com/can1357/oh-my-pi/issues/22924)).
 
 ## [19.8.10] - 2026-12-22
 
